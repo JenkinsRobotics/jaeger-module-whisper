@@ -57,7 +57,7 @@ from .offline import (
 from .models import ModelStatus, cached_model_path, model_status, prepare_model
 from .hearing import Hearing, open_hearing
 
-__version__ = "0.14.0"
+__version__ = "0.15.0"
 
 _ENGINE_EXPORTS = {
     "WhisperSTT": (".engine.two_pass", "WhisperSTTTwoPass"),
