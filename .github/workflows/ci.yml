@@ -39,15 +39,13 @@ jobs:
           cache: pip
 
       - name: install
-        # `[bootstrap]` because jaeger-os is not on PyPI and a runner is
-        # exactly the "fresh machine, no framework" case that extra
-        # exists for. The order is not stylistic: requirements.txt opens
-        # with `jaeger-os>=0.10`, pip resolves all-or-nothing, so without
-        # the extra that pin fails and NONE of the engine dependencies
-        # land either — and the error blames the framework.
+        # Install the unpublished framework before resolving module dependencies.
+        # A fresh pip resolver can reject the base version constraint before it
+        # considers the bootstrap extra's direct Git URL.
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[bootstrap]"
+          pip install 'jaeger-os @ git+https://github.com/JenkinsRobotics/JaegerOS@949edcd828e998ca912d4933f6e8666632140130'
+          pip install -e .
           pip install pytest
 
       - name: dependency contract
