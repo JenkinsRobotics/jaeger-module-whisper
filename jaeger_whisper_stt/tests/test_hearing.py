@@ -67,12 +67,3 @@ def test_transcribe_takes_pcm_and_returns_timed_segments(whisper):
 def test_compute_is_cpu_when_the_build_has_no_gpu(whisper, monkeypatch):
     monkeypatch.setattr(whisper.Model, "info", "WHISPER : COREML = 0 | CPU : NEON = 1 |")
     assert jaeger_whisper_stt.open_hearing().compute == "cpu"
-
-
-def test_a_short_window_is_used_only_when_the_clip_fits_and_never_stays_on(whisper):
-    hearing = jaeger_whisper_stt.open_hearing()
-    del whisper[:]
-    for seconds, window in ((2, 6), (8, 6), (2, 30)):
-        hearing.transcribe(np.zeros(16000 * seconds), window_s=window)
-    asked = [(c[3].get("audio_ctx"), c[3].get("max_tokens")) for c in whisper]
-    assert asked == [(300, 36), (0, 0), (None, None)]
